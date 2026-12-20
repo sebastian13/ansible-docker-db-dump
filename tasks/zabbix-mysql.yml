@@ -1,16 +1,16 @@
 ---
 - name: Download docker-zabbix-mysql-dump.sh
   ansible.builtin.get_url:
-    url: https://gist.githubusercontent.com/sebastian13/cc58304f7b177ac1d16d7671dc67efb9/raw/docker-zabbix-mysql-dump.sh
+    url: https://gist.githubusercontent.com/sebastian13/2bd018d47f5e5c4bca1f58055b9f47c9/raw/docker-zabbix-mysql-dump.sh
     dest: "{{ item.path }}"
     mode: "0755"
     force: true
   with_items: "{{ docker_zabbix_mysql }}"
   when: docker_zabbix_mysql is defined
 
-- name: Download docker-mysql-restore.sh
+- name: Download docker-zabbix-mysql-restore.sh
   ansible.builtin.get_url:
-    url: https://gist.githubusercontent.com/sebastian13/cc58304f7b177ac1d16d7671dc67efb9/raw/docker-mysql-restore.sh
+    url: https://gist.githubusercontent.com/sebastian13/2bd018d47f5e5c4bca1f58055b9f47c9/raw/docker-zabbix-mysql-restore.sh
     dest: "{{ item.path }}"
     mode: "0755"
     force: true
